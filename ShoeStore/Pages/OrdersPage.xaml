@@ -36,7 +36,7 @@
 
                                 <Border Style="{StaticResource OrderInfoFrameStyle}">
                                     <StackPanel>
-                                        <TextBlock Text="{Binding Composition, StringFormat=Состав заказа: \{0\}}" FontWeight="Bold" TextWrapping="Wrap"/>
+                                        <TextBlock Text="{Binding Composition, StringFormat=Артикул: \{0\}}" FontWeight="Bold" TextWrapping="Wrap"/>
                                         <TextBlock Text="{Binding StatusName, StringFormat=Статус заказа: \{0\}}"/>
                                         <TextBlock Text="{Binding PickupAddress, StringFormat=Адрес пункта выдачи: \{0\}}" TextWrapping="Wrap"/>
                                         <TextBlock Text="{Binding OrderDate, StringFormat=Дата заказа: \{0:dd.MM.yyyy\}}"/>
