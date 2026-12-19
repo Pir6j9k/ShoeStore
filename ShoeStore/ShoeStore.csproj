@@ -212,6 +212,7 @@
       <LastGenOutput>Model.Designer.cs</LastGenOutput>
     </EntityDeploy>
     <None Include="Docs\ER-диаграмма.pdf" />
+    <None Include="Docs\Блок-схема.pdf.drawio.pdf" />
     <None Include="Model.edmx.diagram">
       <DependentUpon>Model.edmx</DependentUpon>
     </None>
