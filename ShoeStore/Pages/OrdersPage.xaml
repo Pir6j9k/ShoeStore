@@ -1,6 +1,7 @@
-<Page x:Class="ShoeStore.Pages.OrdersPage"
+<Page
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="d" x:Class="ShoeStore.Pages.OrdersPage"
       Title="Заказы">
     <Grid Margin="12">
         <Grid.RowDefinitions>
@@ -23,7 +24,7 @@
             <ListBox x:Name="OrdersListBox"
                      HorizontalContentAlignment="Stretch"
                      ScrollViewer.VerticalScrollBarVisibility="Disabled"
-                     MouseDoubleClick="OrdersListBox_MouseDoubleClick">
+                     MouseDoubleClick="OrdersListBox_MouseDoubleClick" d:ItemsSource="{d:SampleData ItemCount=5}">
                 <ListBox.ItemTemplate>
                     <DataTemplate>
                         <Border Style="{StaticResource OrderCardStyle}">
@@ -35,15 +36,15 @@
 
                                 <Border Style="{StaticResource OrderInfoFrameStyle}">
                                     <StackPanel>
-                                        <TextBlock Text="{Binding Composition, StringFormat=Состав заказа: {0}}" FontWeight="Bold" TextWrapping="Wrap"/>
-                                        <TextBlock Text="{Binding StatusName, StringFormat=Статус заказа: {0}}"/>
-                                        <TextBlock Text="{Binding PickupAddress, StringFormat=Адрес пункта выдачи: {0}}" TextWrapping="Wrap"/>
-                                        <TextBlock Text="{Binding OrderDate, StringFormat=Дата заказа: {0:dd.MM.yyyy}}"/>
+                                        <TextBlock Text="{Binding Composition, StringFormat=Состав заказа: \{0\}}" FontWeight="Bold" TextWrapping="Wrap"/>
+                                        <TextBlock Text="{Binding StatusName, StringFormat=Статус заказа: \{0\}}"/>
+                                        <TextBlock Text="{Binding PickupAddress, StringFormat=Адрес пункта выдачи: \{0\}}" TextWrapping="Wrap"/>
+                                        <TextBlock Text="{Binding OrderDate, StringFormat=Дата заказа: \{0:dd.MM.yyyy\}}"/>
                                     </StackPanel>
                                 </Border>
 
                                 <Border Grid.Column="1" Style="{StaticResource OrderDateFrameStyle}">
-                                    <TextBlock Text="{Binding DeliveryDate, StringFormat=Дата доставки: {0:dd.MM.yyyy}}"
+                                    <TextBlock Text="{Binding DeliveryDate, StringFormat=Дата доставки: \{0:dd.MM.yyyy\}}"
                                                FontSize="17"
                                                FontWeight="Bold"
                                                TextAlignment="Center"
