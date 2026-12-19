@@ -30,6 +30,8 @@
                         <DataGridTextColumn Header="Количество" Binding="{Binding Quantity, UpdateSourceTrigger=PropertyChanged}" Width="100"/>
                     </DataGrid.Columns>
                 </DataGrid>
+                <Button Content="Рассчитать объём закупки" Click="CalculatePurchaseButton_Click" HorizontalAlignment="Left" Margin="0,0,0,6"/>
+                <TextBlock x:Name="PurchaseCalculationText" TextWrapping="Wrap" Margin="0,0,0,12"/>
 
                 <TextBlock Text="Статус заказа *"/>
                 <ComboBox x:Name="StatusBox" DisplayMemberPath="Name" SelectedValuePath="StatusID" Margin="0,4,0,10"/>

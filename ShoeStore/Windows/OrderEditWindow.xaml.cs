@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
+using WSUniversalLib;
 
 namespace ShoeStore.Windows
 {
@@ -12,6 +13,7 @@ namespace ShoeStore.Windows
         public string ProductName { get; set; }
         public bool IsSelected { get; set; }
         public int Quantity { get; set; }
+        public Product SourceProduct { get; set; }
     }
 
     public partial class OrderEditWindow : Window
@@ -28,7 +30,7 @@ namespace ShoeStore.Windows
             foreach (Product product in products)
             {
                 OrderItem existingItem = order?.OrderItems.FirstOrDefault(item => item.Article == product.Article);
-                productChoices.Add(new OrderProductChoice { Article = product.Article, ProductName = product.ProductName, IsSelected = existingItem != null, Quantity = existingItem?.Quantity ?? 1 });
+                productChoices.Add(new OrderProductChoice { Article = product.Article, ProductName = product.ProductName, IsSelected = existingItem != null, Quantity = existingItem?.Quantity ?? 1, SourceProduct = product });
             }
             ArticlesGrid.ItemsSource = productChoices;
             StatusBox.ItemsSource = Core.DB.Statuses.OrderBy(status => status.Name).ToList();
@@ -93,6 +95,28 @@ namespace ShoeStore.Windows
                 string details = exception.InnerException?.InnerException?.Message ?? exception.InnerException?.Message ?? exception.Message;
                 MessageBox.Show("Не удалось сохранить заказ. Проверьте данные и соединение с базой.\n" + details, "Ошибка сохранения", MessageBoxButton.OK, MessageBoxImage.Error);
             }
+        }
+
+        private void CalculatePurchaseButton_Click(object sender, RoutedEventArgs e)
+        {
+            ArticlesGrid.CommitEdit();
+            List<OrderProductChoice> selectedProducts = productChoices.Where(choice => choice.IsSelected).ToList();
+            if (selectedProducts.Count == 0) { MessageBox.Show("Выберите товары для расчёта закупки.", "Нет выбранных товаров", MessageBoxButton.OK, MessageBoxImage.Warning); return; }
+
+            var calculation = new Calculation();
+            long totalQuantity = 0;
+            var unavailableArticles = new List<string>();
+            foreach (OrderProductChoice choice in selectedProducts)
+            {
+                Product product = choice.SourceProduct;
+                int quantity = calculation.GetQuantityForOrder(product.CategoryID ?? 0, product.SupplierID ?? 0, choice.Quantity, (float)(product.Price ?? 0m), (float)(product.Discount ?? 0m));
+                if (quantity < 0) { unavailableArticles.Add(choice.Article); }
+                else { totalQuantity += quantity; }
+            }
+
+            string result = "Итого условных единиц закупки: " + totalQuantity;
+            if (unavailableArticles.Count > 0) { result += "\nНе удалось рассчитать: " + string.Join(", ", unavailableArticles) + ". Проверьте категорию, поставщика, цену и скидку товара."; }
+            PurchaseCalculationText.Text = result;
         }
 
         private void DeleteButton_Click(object sender, RoutedEventArgs e)

@@ -1,3 +1,8 @@
 <Solution>
-  <Project Path="ShoeStore/ShoeStore.csproj" />
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="ShoeStore/ShoeStore.csproj" Id="cb83185a-8b08-4e0f-ba88-e8431a0c1bb2" />
 </Solution>
