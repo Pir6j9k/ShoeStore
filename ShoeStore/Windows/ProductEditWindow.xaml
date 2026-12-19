@@ -1,0 +1,37 @@
+<Window x:Class="ShoeStore.Windows.ProductEditWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Товар" Height="720" Width="900" MinHeight="620" MinWidth="780" WindowStartupLocation="CenterOwner">
+    <Grid Margin="18">
+        <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <ScrollViewer VerticalScrollBarVisibility="Auto"><Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="250"/></Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" Margin="0,0,18,0">
+                <TextBlock Text="ID товара"/><TextBox x:Name="ProductIdBox" IsReadOnly="True" Margin="0,4,0,10"/>
+                <TextBlock Text="Наименование товара *"/><TextBox x:Name="ProductNameBox" Margin="0,4,0,10"/>
+                <TextBlock Text="Категория *"/><ComboBox x:Name="CategoryBox" DisplayMemberPath="CategoryName" SelectedValuePath="CategoryID" Margin="0,4,0,10"/>
+                <TextBlock Text="Описание"/><TextBox x:Name="DescriptionBox" Height="70" AcceptsReturn="True" TextWrapping="Wrap" Margin="0,4,0,10"/>
+                <TextBlock Text="Производитель *"/><ComboBox x:Name="ManufacturerBox" DisplayMemberPath="ManufacturerName" SelectedValuePath="ManufacturerID" Margin="0,4,0,10"/>
+                <TextBlock Text="Поставщик *"/><ComboBox x:Name="SupplierBox" DisplayMemberPath="Name" SelectedValuePath="SupplierID" Margin="0,4,0,10"/>
+                <TextBlock Text="Цена *"/><TextBox x:Name="PriceBox" Margin="0,4,0,10" ToolTip="Введите неотрицательную цену, допускаются сотые части"/>
+                <TextBlock Text="Единица измерения"/><TextBox x:Name="UnitBox" IsReadOnly="True" Margin="0,4,0,10" ToolTip="Единица измерения задаётся приложением"/>
+                <TextBlock Text="Скидка, %"/><TextBox x:Name="DiscountBox" Margin="0,4,0,10"/>
+                <TextBlock Text="Размерный диапазон"/><TextBox x:Name="SizeRangeBox" Margin="0,4,0,10"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1">
+                <Border BorderBrush="#333" BorderThickness="1" Height="190" Padding="6"><Image x:Name="ProductPhoto" Stretch="Uniform"/></Border>
+                <Button Content="Выбрать фото" Click="ChoosePhotoButton_Click" Margin="0,8,0,14"/>
+                <TextBlock Text="Остатки по размерам" FontWeight="Bold" Margin="0,0,0,6"/>
+                <DataGrid x:Name="StockGrid" AutoGenerateColumns="False" CanUserAddRows="False" Height="300" IsReadOnly="False">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Размер" Binding="{Binding SizeText}" IsReadOnly="True" Width="*"/>
+                        <DataGridTextColumn Header="Количество" Binding="{Binding QuantityText, UpdateSourceTrigger=PropertyChanged}" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+                <TextBlock Text="Остаток не может быть отрицательным." TextWrapping="Wrap" Margin="0,6"/>
+            </StackPanel>
+        </Grid></ScrollViewer>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button x:Name="DeleteButton" Content="Удалить" Visibility="Collapsed" Click="DeleteButton_Click" Margin="0,0,8,0"/>
+            <Button Content="Сохранить" Click="SaveButton_Click" Margin="0,0,8,0"/>
+            <Button Content="Отмена" IsCancel="True"/>
+        </StackPanel>
+    </Grid>
+</Window>

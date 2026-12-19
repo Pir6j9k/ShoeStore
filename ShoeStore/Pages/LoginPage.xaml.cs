@@ -1,0 +1,72 @@
+﻿using ShoeStore.Helpers;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
+
+namespace ShoeStore.Pages
+{
+    /// <summary>
+    /// Interaction logic for LoginPage.xaml
+    /// </summary>
+    public partial class LoginPage : Page
+    {
+        public LoginPage()
+        {
+            InitializeComponent();
+        }
+        private void LoginButton_Click(object sender, RoutedEventArgs e)
+        {
+            string login = LoginTextBox.Text.Trim();
+            string password = Passwordbox.Password;
+
+            if (string.IsNullOrEmpty(login) || string.IsNullOrEmpty(password))
+            {
+                MessageBox.Show("Введите логин и пароль", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            try
+            {
+                User user = Core.DB.Users.FirstOrDefault(u => u.Login == login && u.Password == password);
+
+                if (user == null)
+                {
+                    MessageBox.Show("Неверный логин или пароль", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+                CurrentUser.Login(user);
+                CompleteLogin();
+            }
+            catch (Exception)
+            {
+                MessageBox.Show("Не удалось подключиться к базе данны" + "Проверьте, что SQL Server запущен", "Ошибка базы данных", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+        }
+
+        private void CompleteLogin()
+        {
+            var loginWindow = Window.GetWindow(this) as ShoeStore.Windows.LoginWindow;
+            if (loginWindow != null)
+            {
+                loginWindow.DialogResult = true;
+            }
+        }
+
+        private void GuestButton_Click(object sender, RoutedEventArgs e)
+        {
+            CurrentUser.Clear();
+            CompleteLogin();
+        }
+    }
+}
